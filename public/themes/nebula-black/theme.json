@@ -1,0 +1,12 @@
+{
+  "author": "Mamixum",
+  "description": "Animations ?...",
+  "name": "Nebula Black",
+  "variables": {
+    "--r-badge": "0px",
+    "--r-card": "32px",
+    "--r-control": "24px",
+    "--r-panel": "40px"
+  },
+  "version": "1.0"
+}

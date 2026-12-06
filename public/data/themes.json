@@ -2,6 +2,25 @@
   "version": 1,
   "themes": [
     {
+      "id": "nebula-black",
+      "name": "Nebula Black",
+      "author": "Mamixum",
+      "description": "Animations ?...",
+      "version": "1.0",
+      "preview": "/themes/nebula-black/preview.png",
+      "download": "/themes/nebula-black/download.zip",
+      "files": [
+        "download.zip",
+        "preview.png",
+        "style.css",
+        "theme.json"
+      ],
+      "history": [],
+      "first_published_at": "2026-12-06",
+      "published_at": "2026-12-06",
+      "updated_at": "2026-12-06"
+    },
+    {
       "id": "red-theme",
       "name": "Red Theme",
       "author": "Yusafus",
