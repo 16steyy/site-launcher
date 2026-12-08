@@ -1,0 +1,83 @@
+:root {
+  --bg-color: #060808;
+  --glass-color: #0d1111;
+  --glass-border: #1f2b2a;
+  --accent-color: #263634;
+  --text-color: #ffffff;
+  --text-muted: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.7);
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, #111414 0%, #060808 60%);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.glass-panel {
+  background: var(--glass-color) !important;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px var(--shadow-color),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+button, .btn, .interactive-press {
+  background: linear-gradient(90deg, #1a2423 0%, #10181a 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-color);
+  transition: all 0.2s ease;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+button:hover, .btn:hover, .interactive-press:hover {
+  background: linear-gradient(90deg, #263532 0%, #16211f 100%);
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+button.active, .btn.active, .interactive-press.active,
+button.selected, .btn.selected, .interactive-press.selected,
+button[aria-selected="true"], .interactive-press[aria-selected="true"] {
+  background: linear-gradient(90deg, #263532 0%, #16211f 100%);
+  border-color: #3a504e !important;
+  box-shadow: none !important;
+}
+
+input, select, textarea {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text-color);
+  outline: none;
+}
+
+input[type="text"],
+input[type="search"] {
+  padding: 3px 16px;
+  font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.progress-bar {
+  background: #101414;
+  border-radius: 8px;
+}
+
+.progress-bar .fill {
+  background: linear-gradient(90deg, #26362f, #3a4a44);
+  border-radius: 8px;
+}
+
+.interactive-press:not(:last-child) {
+  margin-right: 5px;
+}
+/*Код от Mamixum / Code by Mamixum*/

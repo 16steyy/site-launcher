@@ -2,6 +2,25 @@
   "version": 1,
   "themes": [
     {
+      "id": "deep-atlantic",
+      "name": "Deep Atlantic",
+      "author": "Mamixum",
+      "description": "Тема для 16Launcher в стиле глубокого океана. Такое впечатление производит приглушенный бирюзовый градиент.",
+      "version": "1.0",
+      "preview": "/themes/deep-atlantic/preview.png",
+      "download": "/themes/deep-atlantic/download.zip",
+      "files": [
+        "download.zip",
+        "preview.png",
+        "style.css",
+        "theme.json"
+      ],
+      "history": [],
+      "first_published_at": "2026-12-08",
+      "published_at": "2026-12-08",
+      "updated_at": "2026-12-08"
+    },
+    {
       "id": "nebula-black",
       "name": "Nebula Black",
       "author": "Mamixum",

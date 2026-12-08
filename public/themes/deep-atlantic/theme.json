@@ -1,0 +1,12 @@
+{
+  "author": "Mamixum",
+  "description": "Тема для 16Launcher в стиле глубокого океана. Такое впечатление производит приглушенный бирюзовый градиент.",
+  "name": "Deep Atlantic",
+  "variables": {
+    "--r-badge": "16px",
+    "--r-card": "24px",
+    "--r-control": "20px",
+    "--r-panel": "40px"
+  },
+  "version": "1.0"
+}
