@@ -12,6 +12,9 @@
     "label": "Language selection"
   },
   "players": {
+    "search": "Search by nickname",
+    "noMatches": "No matching players",
+    "noAchievements": "No achievements yet",
     "profile": "Player profile",
     "rules": "Players rank by achievements, then by time played. Equal results share a place.",
     "rank": "Rank",

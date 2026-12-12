@@ -2,10 +2,12 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { apiRequest } from "../../api/client";
 import { useI18n } from "../../i18n/I18nProvider";
 
+import AccountAvatar from "../AccountAvatar";
+
 const SkinPreview3d = lazy(() => import("../SkinPreview3d"));
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-function Standings({ data, offset, setOffset }) {
+function Standings({ data, offset, setOffset, filtered }) {
   const { messages, localePath, locale } = useI18n();
   const copy = messages.players;
   const hours = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
@@ -27,7 +29,10 @@ function Standings({ data, offset, setOffset }) {
               <tr key={player.user_id} className="border-t border-white/10">
                 <td className="pr-2 font-semibold text-fg-muted">{player.place}</td>
                 <th scope="row" className="max-w-[8rem] break-words py-4 font-semibold sm:max-w-xs">
-                  <a className="text-white underline decoration-white/25 underline-offset-4 hover:decoration-current" href={localePath(`/player?id=${player.user_id}`)}>{player.nickname}</a>
+                  <a className="flex items-center gap-2 text-white underline decoration-white/25 underline-offset-4 hover:decoration-current" href={localePath(`/player?nickname=${encodeURIComponent(player.nickname)}`)}>
+                    <AccountAvatar user={player} size={32} className="block h-8 w-8 shrink-0 overflow-hidden rounded" />
+                    <span className="min-w-0">{player.nickname}</span>
+                  </a>
                 </th>
                 <td className="text-right">{player.achievements}</td>
                 <td className="text-right">{hours.format(player.playtime_seconds / 3600)}</td>
@@ -35,7 +40,7 @@ function Standings({ data, offset, setOffset }) {
             ))}
           </tbody>
         </table>
-        {!data.players.length && <p className="border-t border-white/10 py-6 text-fg-muted">{copy.empty}</p>}
+        {!data.players.length && <p className="border-t border-white/10 py-6 text-fg-muted">{filtered ? copy.noMatches : copy.empty}</p>}
       </div>
       {(offset > 0 || data.has_more) && (
         <nav className="mt-4 flex justify-between" aria-label={messages.nav.leaderboard}>
@@ -63,6 +68,19 @@ function PlayerDetails({ player }) {
           </div>
         ))}
       </dl>
+      <section className="sm:col-span-2">
+        <h2 className="text-2xl font-bold">{copy.achievements} В· {player.achievements}</h2>
+        {!player.earned?.length && <p className="mt-4 text-fg-muted">{copy.noAchievements}</p>}
+        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+          {player.earned?.map(item => {
+            const award = copy.awards?.[item.code] || item;
+            return <li key={item.code} className="border-t border-white/10 py-4">
+              <h3 className="font-semibold">{award.title}</h3>
+              <p className="mt-1 text-sm text-fg-muted">{award.description}</p>
+            </li>;
+          })}
+        </ul>
+      </section>
     </div>
   );
 }
@@ -71,11 +89,19 @@ export default function PlayersPage({ profile }) {
   const { messages, localePath } = useI18n();
   const copy = messages.players;
   const id = new URLSearchParams(window.location.search).get("id");
+  const nickname = new URLSearchParams(window.location.search).get("nickname");
   const [offset, setOffset] = useState(0);
+  const [input, setInput] = useState("");
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => { setOffset(0); setQuery(input.trim()); }, 300);
+    return () => clearTimeout(timer);
+  }, [input]);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
-  const missing = profile && !uuid.test(id);
-  const path = profile ? `/players/${id}` : `/leaderboard?offset=${offset}`;
+  const missing = profile && !nickname && !uuid.test(id);
+  const lookup = nickname ? `/players?nickname=${encodeURIComponent(nickname)}` : `/players/${id}`;
+  const path = profile ? lookup : `/leaderboard?offset=${offset}&q=${encodeURIComponent(query)}`;
   useEffect(() => {
     if (missing) return;
     const controller = new AbortController();
@@ -87,18 +113,26 @@ export default function PlayersPage({ profile }) {
   }, [path, missing, attempt]);
   const current = result?.path === path ? result : null;
   const data = current?.data;
+  useEffect(() => {
+    if (profile && !nickname && data?.nickname) {
+      window.history.replaceState(window.history.state, "", localePath(`/player?nickname=${encodeURIComponent(data.nickname)}`));
+    }
+  }, [profile, nickname, data, localePath]);
   const notFound = missing || (profile && current?.error === 404);
   return (
     <main className="mx-auto w-full max-w-[880px] px-4 pb-24 pt-12 md:px-6 md:pt-16">
       {profile && <a className="btn btn-soft btn-sm mb-5" href={localePath("/leaderboard")}>{messages.nav.leaderboard}</a>}
       <h1 className="page-title break-words">{profile ? data?.nickname || copy.profile : messages.nav.leaderboard}</h1>
       {!profile && <p className="mt-4 max-w-xl text-fg-muted">{copy.rules}</p>}
+      {!profile && <input type="search" value={input} onChange={event => setInput(event.target.value)}
+        maxLength={256} placeholder={copy.search} aria-label={copy.search}
+        className="mt-6 w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white sm:max-w-sm" />}
       <div aria-live="polite">
         {notFound ? <p className="mt-8">{copy.missing}</p>
           : current?.error ? <div className="mt-8 space-y-3"><p>{copy.error}</p><button className="btn btn-soft" onClick={() => setAttempt(n => n + 1)}>{copy.retry}</button></div>
-          : !data ? <p className="mt-8 text-fg-muted">…</p>
+          : !data ? <p className="mt-8 text-fg-muted">вЂ¦</p>
           : profile ? <PlayerDetails player={data} />
-          : <Standings data={data} offset={offset} setOffset={setOffset} />}
+          : <Standings filtered={Boolean(query)} data={data} offset={offset} setOffset={setOffset} />}
       </div>
     </main>
   );

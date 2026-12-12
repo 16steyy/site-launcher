@@ -56,10 +56,6 @@ export function rawSkinUrlFallbackForUuid(uuid) {
 
 export const DEFAULT_SKIN_URL = rawSkinUrlForUuid(DEFAULT_STEVE_UUID);
 
-export function avatarUrlForUuid(uuid, size = 64) {
-  return `https://vzge.me/bust/${size}/${normalizeUuid(uuid)}.png`;
-}
-
 export function buildProxiedElySkinUrl(username) {
   const base = getApiBaseUrl();
   return `${base}/skins/ely/${encodeURIComponent(username.trim())}`;
@@ -191,9 +187,9 @@ export async function buildAvatarFromSkin(skinUrl, size = 64) {
   }
 }
 
-export async function getAvatarSrc(profile, fallbackSrc, size = 64) {
+export async function getAvatarSrc(profile, size = 64) {
   if (!profile || isOfflineProfile(profile)) {
-    return avatarUrlForUuid(DEFAULT_STEVE_UUID, size);
+    return "/steve-head.png";
   }
 
   for (const source of resolveSkinUrlCandidates(profile)) {
@@ -203,5 +199,5 @@ export async function getAvatarSrc(profile, fallbackSrc, size = 64) {
       continue;
     }
   }
-  return fallbackSrc;
+  return "/steve-head.png";
 }

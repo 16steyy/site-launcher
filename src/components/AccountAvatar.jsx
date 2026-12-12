@@ -14,18 +14,18 @@ export default function AccountAvatar({
 }) {
   const profile = profileProp ?? userToProfile(user);
   const trimmed = (username || user?.nickname || "").trim();
-  const fallback = buildInitialAvatarDataUrl(trimmed || "?");
+  const fallback = profile ? "/steve-head.png" : buildInitialAvatarDataUrl(trimmed || "?");
   const [src, setSrc] = useState(fallback);
 
   useEffect(() => {
     let cancelled = false;
-    const placeholder = buildInitialAvatarDataUrl(trimmed || "?");
+    const placeholder = fallback;
     setSrc(placeholder);
 
     const load = async () => {
       try {
         const next = profile
-          ? await getAvatarSrc(profile, placeholder, size)
+          ? await getAvatarSrc(profile, size)
           : placeholder;
         if (!cancelled) setSrc(next);
       } catch {
@@ -38,7 +38,7 @@ export default function AccountAvatar({
       cancelled = true;
     };
   }, [
-    trimmed,
+    fallback,
     size,
     profile?.nickname,
     profile?.ely_username,

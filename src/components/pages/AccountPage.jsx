@@ -543,7 +543,7 @@ export default function AccountPage({ onNavigate, path, user }) {
                   >
                     {copy.uploadTheme}
                   </button>
-                  <a className="btn btn-soft" href={localePath(`/player?id=${encodeURIComponent(user.id)}`)}>{messages.players.profile}</a>
+                  <a className="btn btn-soft" href={localePath(`/player?nickname=${encodeURIComponent(user.nickname)}`)}>{messages.players.profile}</a>
                   {isNewsAdmin(user) ? (
                     <button
                       type="button"
