@@ -57,6 +57,7 @@ import {
 
 const NewsMarkdown = lazy(() => import("./components/NewsMarkdown"));
 const NewsShareQr = lazy(() => import("./components/NewsShareQr"));
+const PlayersPage = lazy(() => import("./components/pages/PlayersPage"));
 const AccountPage = lazy(() => import("./components/pages/AccountPage"));
 const PrivacyPage = lazy(() => import("./components/pages/PrivacyPage"));
 const DocumentationPage = lazy(() => import("./components/pages/DocumentationPage"));
@@ -1004,6 +1005,8 @@ export default function App() {
     page = <ThemesPage onNavigate={navigate} path={path} user={user} />;
   } else if (route === "themes-upload") {
     page = <ThemeUploadPage onNavigate={navigate} path={path} user={user} />;
+  } else if (route === "leaderboard" || route === "player") {
+    page = <PlayersPage key={pathname + window.location.search} profile={route === "player"} />;
   } else if (route === "account") {
     page = <AccountPage onNavigate={navigate} path={path} user={user} />;
   } else if (route === "privacy") {

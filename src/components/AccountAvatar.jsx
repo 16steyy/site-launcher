@@ -44,6 +44,7 @@ export default function AccountAvatar({
     profile?.ely_username,
     profile?.ely_uuid,
     profile?.mc_uuid,
+    profile?.skin_provider,
   ]);
 
   return (

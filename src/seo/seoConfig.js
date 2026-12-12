@@ -1,6 +1,8 @@
 import { getRouteKind, normalizePath } from "../routing.js";
 
 const SIMPLE_PAGES = {
+  leaderboard: (m) => ({ title: m.nav.leaderboard, description: m.players.rules }),
+  player: (m) => ({ title: m.players.profile, noindex: true }),
   themes: (m) => ({
     title: m.themes?.title || "Themes",
     description: m.themes?.subtitle,

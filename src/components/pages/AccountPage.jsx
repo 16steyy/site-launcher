@@ -246,7 +246,7 @@ function UserThemeCard({ theme, copy }) {
 }
 
 export default function AccountPage({ onNavigate, path, user }) {
-  const { messages, t } = useI18n();
+  const { messages, t, localePath, locale } = useI18n();
   const copy = messages.account || {};
   const { login, register, logout, loading } = useAuth();
 
@@ -523,6 +523,8 @@ export default function AccountPage({ onNavigate, path, user }) {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-2">
+                  {user.achievement_count != null && <span className="chip">{messages.players.achievements} · {user.achievement_count}</span>}
+                  {user.playtime_seconds != null && <span className="chip">{messages.players.hours} · {(user.playtime_seconds / 3600).toLocaleString(locale, { maximumFractionDigits: 2 })}</span>}
                   <span className="chip">
                     {t("account.themesCount", { count: themeCount })}
                   </span>
@@ -541,6 +543,7 @@ export default function AccountPage({ onNavigate, path, user }) {
                   >
                     {copy.uploadTheme}
                   </button>
+                  <a className="btn btn-soft" href={localePath(`/player?id=${encodeURIComponent(user.id)}`)}>{messages.players.profile}</a>
                   {isNewsAdmin(user) ? (
                     <button
                       type="button"

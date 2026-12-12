@@ -11,7 +11,22 @@
   "language": {
     "label": "Selección de idioma"
   },
+  "players": {
+    "profile": "Perfil del jugador",
+    "rules": "Se ordena por logros y después por tiempo de juego. Los empates comparten puesto.",
+    "rank": "Puesto",
+    "player": "Jugador",
+    "achievements": "Logros",
+    "hours": "Horas jugadas",
+    "empty": "Aún no hay jugadores",
+    "missing": "Perfil no encontrado",
+    "error": "No se pudieron cargar las estadísticas",
+    "retry": "Reintentar",
+    "prev": "Anterior",
+    "next": "Siguiente"
+  },
   "nav": {
+    "leaderboard": "Clasificación",
     "home": "Inicio",
     "news": "Noticias",
     "themes": "Temas",

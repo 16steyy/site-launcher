@@ -35,6 +35,8 @@ export function getRouteKind(pathname) {
   if (path.startsWith("/news/") && path.length > "/news/".length) return "article";
   if (path === "/themes") return "themes";
   if (path === "/themes/upload") return "themes-upload";
+  if (path === "/leaderboard") return "leaderboard";
+  if (path === "/player") return "player";
   if (path === "/account") return "account";
   if (path === "/privacy") return "privacy";
   if (path === "/admin/news") return "admin-news";
@@ -51,6 +53,8 @@ export const STATIC_ROUTES = [
   { path: "/privacy", changefreq: "yearly", priority: "0.4" },
   { path: "/status", changefreq: "daily", priority: "0.4" },
   { path: "/themes/upload", noindex: true },
+  { path: "/leaderboard", changefreq: "daily", priority: "0.7" },
+  { path: "/player", noindex: true },
   { path: "/account", noindex: true },
   { path: "/admin/news", noindex: true },
 ];

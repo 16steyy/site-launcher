@@ -6,6 +6,7 @@ import { useI18n } from "../i18n/I18nProvider";
 const NAV_LINKS = [
   { href: "/", key: "home", match: (path) => path === "/" },
   { href: "/news", key: "news", match: (path) => path.startsWith("/news") },
+  { href: "/leaderboard", key: "leaderboard", match: (path) => path === "/leaderboard" || path === "/player" },
   { href: "/themes", key: "themes", match: (path) => path.startsWith("/themes") },
 ];
 

@@ -22,6 +22,7 @@ export function buildInitialAvatarDataUrl(label) {
 export function userToProfile(user) {
   if (!user) return null;
   return {
+    skin_provider: user.skin_provider ?? null,
     nickname: user.nickname || "",
     ely_username: user.ely_username ?? null,
     ely_uuid: user.ely_uuid ?? null,
@@ -46,11 +47,11 @@ export function buildElySkinUrl(username) {
 }
 
 export function rawSkinUrlForUuid(uuid) {
-  return `https://vzge.me/skin/${normalizeUuid(uuid)}`;
+  return `https://mc-heads.net/skin/${normalizeUuid(uuid)}`;
 }
 
 export function rawSkinUrlFallbackForUuid(uuid) {
-  return `https://mc-heads.net/skin/${normalizeUuid(uuid)}`;
+  return `https://mineskin.eu/skin/${normalizeUuid(uuid)}`;
 }
 
 export const DEFAULT_SKIN_URL = rawSkinUrlForUuid(DEFAULT_STEVE_UUID);
@@ -87,24 +88,27 @@ export function resolveSkinUrlCandidates(profile) {
 
   const candidates = [];
 
+  if (profile.ely_uuid?.trim()) {
+    candidates.push(`${getApiBaseUrl()}/skins/ely-id/${encodeURIComponent(profile.ely_uuid.trim())}`);
+  }
   const elyUsername = profile.ely_username?.trim();
   if (elyUsername) {
     candidates.push(buildProxiedElySkinUrl(elyUsername));
     candidates.push(buildElySkinUrl(elyUsername));
   }
 
+  const mcCandidates = [];
   const mcUuid = profile.mc_uuid?.trim();
   if (mcUuid) {
-    candidates.push(buildProxiedMcSkinUrl(mcUuid));
-    candidates.push(rawSkinUrlForUuid(mcUuid));
-    candidates.push(rawSkinUrlFallbackForUuid(mcUuid));
+    mcCandidates.push(buildProxiedMcSkinUrl(mcUuid));
+    mcCandidates.push(rawSkinUrlForUuid(mcUuid));
+    mcCandidates.push(rawSkinUrlFallbackForUuid(mcUuid));
   }
 
-  const elyUuid = profile.ely_uuid?.trim();
-  if (elyUuid) {
-    candidates.push(buildProxiedMcSkinUrl(elyUuid));
-    candidates.push(rawSkinUrlForUuid(elyUuid));
-    candidates.push(rawSkinUrlFallbackForUuid(elyUuid));
+  if (profile.skin_provider === "minecraft") {
+    candidates.unshift(...mcCandidates);
+  } else {
+    candidates.push(...mcCandidates);
   }
 
   for (const url of defaultSkinCandidates()) {
@@ -171,8 +175,9 @@ export async function buildAvatarFromSkin(skinUrl, size = 64) {
     }
     sourceCtx.imageSmoothingEnabled = false;
     sourceCtx.clearRect(0, 0, 8, 8);
-    sourceCtx.drawImage(bitmap, 8, 8, 8, 8, 0, 0, 8, 8);
-    sourceCtx.drawImage(bitmap, 40, 8, 8, 8, 0, 0, 8, 8);
+    const unit = bitmap.width / 8;
+    sourceCtx.drawImage(bitmap, unit, unit, unit, unit, 0, 0, 8, 8);
+    sourceCtx.drawImage(bitmap, 5 * unit, unit, unit, unit, 0, 0, 8, 8);
 
     const outCanvas = createNearestNeighborCanvas(size);
     const outCtx = outCanvas.getContext("2d");
@@ -191,28 +196,12 @@ export async function getAvatarSrc(profile, fallbackSrc, size = 64) {
     return avatarUrlForUuid(DEFAULT_STEVE_UUID, size);
   }
 
-  const mcUuid = profile.mc_uuid?.trim();
-  if (mcUuid) {
-    return avatarUrlForUuid(mcUuid, size);
-  }
-
-  const elyUuid = profile.ely_uuid?.trim();
-  if (elyUuid) {
-    return avatarUrlForUuid(elyUuid, size);
-  }
-
-  const elyUsername = profile.ely_username?.trim();
-  if (elyUsername) {
+  for (const source of resolveSkinUrlCandidates(profile)) {
     try {
-      return await buildAvatarFromSkin(buildProxiedElySkinUrl(elyUsername), size);
+      return await buildAvatarFromSkin(source, size);
     } catch {
-      try {
-        return await buildAvatarFromSkin(buildElySkinUrl(elyUsername), size);
-      } catch {
-        return fallbackSrc;
-      }
+      continue;
     }
   }
-
   return fallbackSrc;
 }

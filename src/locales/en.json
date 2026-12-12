@@ -11,7 +11,22 @@
   "language": {
     "label": "Language selection"
   },
+  "players": {
+    "profile": "Player profile",
+    "rules": "Players rank by achievements, then by time played. Equal results share a place.",
+    "rank": "Rank",
+    "player": "Player",
+    "achievements": "Achievements",
+    "hours": "Hours played",
+    "empty": "No players yet",
+    "missing": "Player not found",
+    "error": "Couldn’t load player stats",
+    "retry": "Retry",
+    "prev": "Previous",
+    "next": "Next"
+  },
   "nav": {
+    "leaderboard": "Leaderboard",
     "home": "Home",
     "news": "News",
     "themes": "Themes",

@@ -11,7 +11,22 @@
   "language": {
     "label": "选择语言"
   },
+  "players": {
+    "profile": "玩家档案",
+    "rules": "先按成就数量排序，再按游戏时间排序。成绩相同的玩家并列。",
+    "rank": "排名",
+    "player": "玩家",
+    "achievements": "成就",
+    "hours": "游戏时长（小时）",
+    "empty": "暂无玩家",
+    "missing": "找不到玩家",
+    "error": "无法加载玩家统计",
+    "retry": "重试",
+    "prev": "上一页",
+    "next": "下一页"
+  },
   "nav": {
+    "leaderboard": "排行榜",
     "home": "首页",
     "news": "新闻",
     "themes": "主题",

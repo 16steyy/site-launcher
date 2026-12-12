@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import AccountAvatar from "./AccountAvatar";
 import { IdleAnimation, SkinViewer } from "skinview3d";
 import {
   fetchSkinObjectUrl,
@@ -6,19 +7,20 @@ import {
   userToProfile,
 } from "../lib/avatar.js";
 
-async function loadSkinWithFallbacks(viewer, profile) {
+async function loadSkinWithFallbacks(viewer, profile, cancelled) {
   const candidates = resolveSkinUrlCandidates(profile);
 
   for (const source of candidates) {
-    if (viewer.disposed) return;
+    if (cancelled() || viewer.disposed) return;
 
     let objectUrl = null;
     try {
       objectUrl = await fetchSkinObjectUrl(source);
+      if (cancelled() || viewer.disposed) return;
       await viewer.loadSkin(objectUrl, { ears: false, model: "auto-detect" });
-      if (viewer.disposed) return;
+      if (cancelled() || viewer.disposed) return;
       viewer.playerObject.ears.visible = false;
-      return;
+      return true;
     } catch (error) {
       console.debug("[skin] failed to load 3D preview from", source, error);
     } finally {
@@ -31,6 +33,7 @@ async function loadSkinWithFallbacks(viewer, profile) {
 
 export default function SkinPreview3d({ user, className, interactive = true }) {
   const profile = userToProfile(user);
+  const [unavailable, setUnavailable] = useState(false);
   const containerRef = useRef(null);
   const viewerRef = useRef(null);
   const [viewerReady, setViewerReady] = useState(false);
@@ -46,7 +49,14 @@ export default function SkinPreview3d({ user, className, interactive = true }) {
     const width = Math.max(container.clientWidth, 280);
     const height = Math.max(container.clientHeight, 360);
 
-    const viewer = new SkinViewer({ canvas, width, height });
+    let viewer;
+    try {
+      viewer = new SkinViewer({ canvas, width, height });
+    } catch {
+      canvas.remove();
+      setUnavailable(true);
+      return;
+    }
     viewer.autoRotate = interactive;
     viewer.autoRotateSpeed = 0.6;
     viewer.zoom = 0.82;
@@ -92,8 +102,8 @@ export default function SkinPreview3d({ user, className, interactive = true }) {
     let cancelled = false;
 
     const applySkin = async () => {
-      await loadSkinWithFallbacks(viewer, profile);
-      if (cancelled || viewer.disposed) return;
+      const loaded = await loadSkinWithFallbacks(viewer, profile, () => cancelled);
+      if (!cancelled && !viewer.disposed) setUnavailable(!loaded);
     };
 
     void applySkin();
@@ -107,6 +117,7 @@ export default function SkinPreview3d({ user, className, interactive = true }) {
     profile?.ely_username,
     profile?.ely_uuid,
     profile?.mc_uuid,
+    profile?.skin_provider,
   ]);
 
   return (
@@ -120,6 +131,7 @@ export default function SkinPreview3d({ user, className, interactive = true }) {
         className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_68%)]"
         aria-hidden
       />
+      {unavailable && <div className="absolute inset-0 z-10 grid place-items-center"><AccountAvatar user={user} size={96} className="h-24 w-24 overflow-hidden rounded-xl" /></div>}
       <div
         ref={containerRef}
         className={`relative z-10 min-h-[360px] min-w-0 flex-1 ${
