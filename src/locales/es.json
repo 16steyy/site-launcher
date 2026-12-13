@@ -278,7 +278,9 @@
       }
     },
     "profile": "Perfil del jugador",
-    "rules": "Se ordena por logros y después por tiempo de juego. Los empates comparten puesto.",
+    "byPlaytime": "Por tiempo de juego",
+    "byAchievements": "Por logros",
+    "rules": "Las clasificaciones cuentan el tiempo de juego y los logros verificados. Los empates comparten puesto.",
     "rank": "Puesto",
     "player": "Jugador",
     "achievements": "Logros",
