@@ -2,6 +2,26 @@
   "version": 1,
   "themes": [
     {
+      "id": "snowfall",
+      "name": "Snowfall",
+      "author": "Tsarapcat",
+      "description": "Снег над ночным лесом, тёплые окна и огни новогодней ёлки.",
+      "version": "1.4.2",
+      "preview": "/themes/snowfall/preview.png",
+      "download": "/themes/snowfall/download.zip",
+      "files": [
+        "background.png",
+        "download.zip",
+        "preview.png",
+        "style.css",
+        "theme.json"
+      ],
+      "history": [],
+      "first_published_at": "2026-12-13",
+      "published_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
       "id": "deep-atlantic",
       "name": "Deep Atlantic",
       "author": "Mamixum",
