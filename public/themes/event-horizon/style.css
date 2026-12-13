@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  --accent-color: #ad8bab !important;
+  --horizon-line: #bda5bc30;
+  --horizon-white: #f6f2f5;
+}
+html { background-color: #070607 !important; }
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  filter: hue-rotate(43deg) saturate(.34) brightness(1.08);
+  background: #050409 url(background.png) center / cover no-repeat fixed !important;
+}
+body, #root, #app, #root > div:is(.min-h-screen,.h-screen) {
+  background: transparent !important;
+  color: var(--horizon-white) !important;
+}
+#root > div > .pointer-events-none.inset-0:is(.fixed,.absolute) {
+  opacity: 0 !important;
+}
+body::before, body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  color: #d9c7d7;
+  box-shadow: 12vw 23vh, 23vw 67vh, 47vw 38vh, 78vw 14vh, 85vw 71vh,
+    90vw 28vh, 55vw 81vh, 41vw 26vh, 17vw 44vh, 69vw 79vh, 73vw 22vh;
+  opacity: .43;
+  animation: horizon-dust 13s ease-in-out infinite alternate;
+}
+body::after {
+  left: 5vw;
+  top: 8vh;
+  color: #aa8da7;
+  animation-delay: -7s;
+  animation-duration: 19s;
+}
+@keyframes horizon-dust {
+  to { transform: translate(7px,-18px); opacity: .13; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
+#root .glass-panel, #root .glass-toolbar, [data-tour-id="tour-sidebar"] {
+  background: linear-gradient(125deg,#100d10eb,#090709bd) !important;
+  border-color: var(--horizon-line) !important;
+  box-shadow: inset 0 1px #eadfe70a,0 8px 26px #0005 !important;
+  backdrop-filter: blur(7px) !important;
+}
+#root .glass-panel .glass-panel {
+  background: #0b090ba8 !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.glass-overlay { background: #050305ac !important; }
+.glass-modal, .glass-popover, .sidebar-tooltip, [role="menu"], [role="listbox"], [role="dialog"] {
+  background: #141014 !important;
+  border-color: #40333e !important;
+  color: var(--horizon-white) !important;
+}
+.glass-inset, .glass-control, .glass-chip, input[type="text"], textarea {
+  background: #0b090be6 !important;
+  border-color: var(--horizon-line) !important;
+  color: #ebe3e8 !important;
+}
+#root :is(.accent-chip,.sidebar-icon-active,[role="tab"][aria-selected="true"]) {
+  color: #e7d7e5 !important;
+  background: linear-gradient(115deg,#392b38,#261e26) !important;
+  box-shadow: inset 0 0 0 1px #b794b155,0 0 16px #39203928 !important;
+}
+#root .accent-bg, #root button[aria-label="Играть"]:not(nav *) {
+  background: linear-gradient(115deg,#795a77,#684d66) !important;
+  color: white !important;
+  box-shadow: inset 0 1px #e7d4e461,0 4px 19px #25182542 !important;
+}
+.accent-border { border-color: #987894 !important; }
+.ui-caption, .ui-meta, .ui-subtitle { color: #beb4bc !important; }
+.ui-title, .sidebar-label { color: #f5eff3 !important; }
+.interactive-press:enabled:hover, .glass-control:hover { border-color: #ad8ba992 !important; }
+button.accent-bg:enabled:hover { filter: brightness(1.09); }
+button.accent-bg:enabled:active { filter: brightness(.91); }
+input, progress { accent-color: #936f90; caret-color: #d1afcb; }
+:focus-visible { outline: 2px solid #caacc6 !important; outline-offset: 2px; }
+::selection { color: white; background: #62465f; }
+* { scrollbar-color: #51404f transparent; }
+

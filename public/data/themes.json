@@ -22,6 +22,26 @@
       "updated_at": "2026-12-13"
     },
     {
+      "id": "event-horizon",
+      "name": "Event-horizon",
+      "author": "Tsarapcat",
+      "description": "Чёрная дыра в дымчато-сливовом свете. Графитовые панели и звёздная пыль.",
+      "version": "2.1.0",
+      "preview": "/themes/event-horizon/preview.png",
+      "download": "/themes/event-horizon/download.zip",
+      "files": [
+        "background.png",
+        "download.zip",
+        "preview.png",
+        "style.css",
+        "theme.json"
+      ],
+      "history": [],
+      "first_published_at": "2026-12-13",
+      "published_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
       "id": "deep-atlantic",
       "name": "Deep Atlantic",
       "author": "Mamixum",
