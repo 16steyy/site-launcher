@@ -33,6 +33,7 @@ export default function SiteHeader({ path, onNavigate, user, sections }) {
   const nav = messages.nav || {};
 
   function go(event, href) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     onNavigate(href);
   }
@@ -71,7 +72,7 @@ export default function SiteHeader({ path, onNavigate, user, sections }) {
           <>
             <span className="hidden h-5 w-px bg-white/10 xl:block" aria-hidden />
             <SectionNav
-              className="hidden xl:flex"
+              className="hidden xl:flex" home={path === "/"} onNavigate={onNavigate}
               sections={sections}
               ariaLabel={nav.sections}
             />
@@ -104,6 +105,7 @@ export default function SiteHeader({ path, onNavigate, user, sections }) {
       >
         {pageLinks}
       </nav>
+      <SectionNav className="compact-sections" sections={sections} ariaLabel={nav.sections} home={path === "/"} onNavigate={onNavigate} />
     </header>
   );
 }

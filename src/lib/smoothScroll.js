@@ -6,9 +6,9 @@ const WHEEL_LERP = 0.06;
 // Сколько от обычного шага колеса проходит страница за одно деление.
 const WHEEL_MULTIPLIER = 0.7;
 
-const MIN_JUMP_DURATION = 0.9;
-const MAX_JUMP_DURATION = 2.4;
-const JUMP_PX_PER_SECOND = 3000;
+const MIN_JUMP_DURATION = 0.38;
+const MAX_JUMP_DURATION = 0.95;
+const JUMP_PX_PER_SECOND = 9000;
 // Картинки без размеров (новости, документация) догружаются по пути и сдвигают
 // цель, поэтому по окончании прокрутки проверяем позицию ещё раз.
 const JUMP_CORRECTIONS = 2;
@@ -30,6 +30,7 @@ export function initSmoothScroll() {
 
   lenis = new Lenis({
     autoRaf: true,
+    smoothWheel: !reducedMotion,
     lerp: WHEEL_LERP,
     wheelMultiplier: reducedMotion ? 1 : WHEEL_MULTIPLIER,
     allowNestedScroll: true,
@@ -46,6 +47,8 @@ export function initSmoothScroll() {
 export function smoothScrollTo(target, { immediate = false, corrections = JUMP_CORRECTIONS } = {}) {
   if (!lenis || target == null) return;
 
+  immediate ||= window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  lenis.resize();
   const distance =
     typeof target === "number"
       ? Math.abs(target - window.scrollY)
@@ -62,7 +65,7 @@ export function smoothScrollTo(target, { immediate = false, corrections = JUMP_C
       if (typeof target === "number" || corrections === 0) return;
       // Элемент могли пересоздать за время прокрутки.
       const node = target.isConnected ? target : document.getElementById(target.id);
-      if (node) smoothScrollTo(node, { corrections: corrections - 1 });
+      if (node) smoothScrollTo(node, { immediate: true, corrections: corrections - 1 });
     },
   });
 }

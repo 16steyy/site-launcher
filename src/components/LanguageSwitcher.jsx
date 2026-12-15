@@ -56,7 +56,7 @@ export default function LanguageSwitcher() {
     }
 
     function handleKeyDown(event) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") { setOpen(false); rootRef.current?.querySelector("button")?.focus(); }
     }
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -87,7 +87,7 @@ export default function LanguageSwitcher() {
   }, [open]);
 
   return (
-    <div ref={rootRef} className={`language-switcher relative ${open ? "is-open" : ""}`}>
+    <div ref={rootRef} onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} className={`language-switcher relative ${open ? "is-open" : ""}`}>
       <button
         type="button"
         className="language-switcher-trigger"
@@ -119,7 +119,7 @@ export default function LanguageSwitcher() {
         className="language-switcher-menu"
         role="listbox"
         aria-label={messages.language?.label}
-        aria-hidden={!open}
+        aria-hidden={!open} inert={!open}
       >
         <ul className="language-switcher-list">
           {locales.map((code) => {

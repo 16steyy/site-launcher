@@ -987,6 +987,7 @@ export default function App() {
   function navigate(nextPath) {
     const target = localePath(nextPath);
     if (target === `${window.location.pathname}${window.location.search}`) {
+      smoothScrollTo(0);
       return;
     }
     changeLocation(target);
@@ -1050,7 +1051,7 @@ export default function App() {
         path={path}
         onNavigate={navigate}
         user={user}
-        sections={route === "home" ? homeSections : undefined}
+        sections={homeSections}
       />
       <Suspense fallback={<main className="flex-1" />}>{page}</Suspense>
       <SiteFooter onNavigate={navigate} />
