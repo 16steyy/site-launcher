@@ -280,7 +280,7 @@
     "profile": "Spielerprofil",
     "byPlaytime": "Nach Spielzeit",
     "byAchievements": "Nach Erfolgen",
-    "rules": "Die Ranglisten zählen bestätigte Spielzeit und Erfolge. Bei Gleichstand teilen sich Spieler einen Platz.",
+    "rules": "Die Rangliste berücksichtigt bereits erfasste Spielzeit und Erfolge. Neue Spielzeit wird für bestätigte Spielsitzungen angerechnet. Bei Gleichstand teilen sich Spieler einen Platz.",
     "rank": "Platz",
     "player": "Spieler",
     "achievements": "Erfolge",

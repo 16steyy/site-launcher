@@ -18,7 +18,7 @@
     "profile": "Player profile",
     "byPlaytime": "By playtime",
     "byAchievements": "By achievements",
-    "rules": "Leaderboards use verified playtime and achievements. Tied players share a rank.",
+    "rules": "The leaderboard includes previously recorded playtime and achievements. New playtime is credited for verified game sessions. Tied players share a rank.",
     "rank": "Rank",
     "player": "Player",
     "achievements": "Achievements",
